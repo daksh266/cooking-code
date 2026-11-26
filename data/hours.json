@@ -1,0 +1,13 @@
+{
+  "slotMinutes": 30,
+  "durationMinutes": 90,
+  "days": {
+    "sun": { "opens": "12:00", "closes": "21:00" },
+    "mon": null,
+    "tue": { "opens": "17:00", "closes": "22:00" },
+    "wed": { "opens": "17:00", "closes": "22:00" },
+    "thu": { "opens": "17:00", "closes": "22:00" },
+    "fri": { "opens": "12:00", "closes": "23:00" },
+    "sat": { "opens": "12:00", "closes": "23:00" }
+  }
+}
