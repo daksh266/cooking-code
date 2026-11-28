@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cooking Code | Tables</title>
+  <meta name="description" content="See which tables are free at a given time, and when the restaurant is open.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3f8a72">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js" } }
+  </script>
+  <script type="module" src="js/pages/tables.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-bar">
+      <div class="header-inner">
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><ellipse cx="24" cy="44" rx="17" ry="2.6" fill="#6b4a35" opacity=".16"/><path d="M3 21.5a3.5 3.5 0 0 1 7 0V31H3z" fill="#e0a03a"/><rect x="4" y="29" width="11" height="5" rx="2.5" fill="#e0a03a"/><rect x="5" y="33" width="3" height="9" rx="1.5" fill="#6b4a35"/><path d="M38 21.5a3.5 3.5 0 0 1 7 0V31h-7z" fill="#e0a03a"/><rect x="33" y="29" width="11" height="5" rx="2.5" fill="#e0a03a"/><rect x="40" y="33" width="3" height="9" rx="1.5" fill="#6b4a35"/><rect x="22" y="25" width="4" height="15" rx="2" fill="#6b4a35"/><ellipse cx="24" cy="41" rx="6.5" ry="2" fill="#6b4a35"/><ellipse cx="24" cy="25.6" rx="15.5" ry="5.5" fill="#2b6655"/><ellipse cx="24" cy="23" rx="15.5" ry="5.5" fill="#3f8a72"/><ellipse cx="20" cy="21.6" rx="7" ry="1.8" fill="#fff" opacity=".18"/><rect x="22.6" y="13.5" width="2.8" height="9" rx="1.2" fill="#fff4dc"/><path d="M24 6.5c1.9 2.2 2.6 3.6 2.6 4.8a2.6 2.6 0 0 1-5.2 0c0-1.2.7-2.6 2.6-4.8z" fill="#e0a03a"/></svg><span class="brand-name">Cooking <em>Code</em></span></a>
+        <nav class="site-nav" aria-label="Main">
+          <ul class="nav-list">
+            <li><a href="index.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#cloche"/></svg><span>Book a table</span></a></li>
+            <li><a href="bookings.html"><svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#ticket"/></svg><span>Bookings</span></a></li>
+            <li><a href="tables.html" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#table"/></svg><span>Tables</span></a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <div class="awning" aria-hidden="true"><div></div></div>
+  </header>
+  <main id="main">
+    <div class="container">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">The dining room</p>
+          <h1>Tables</h1>
+          <p class="lede">See how busy the day is and which tables are free. Pick a time and watch the room change.</p>
+        </div>
+      </header>
+
+      <!-- The 3D dining room. It stays hidden unless this browser can draw 3D, and the cards below
+           show the same information. -->
+      <section class="tables-stage" id="tables-stage" aria-label="The dining room in 3D" hidden>
+        <div class="window wide" id="tables-window" data-mood="day">
+          <div class="string-lights-row"><svg class="string-lights" viewBox="0 0 400 48" aria-hidden="true" focusable="false"><path class="wire" d="M0 14C30 40 70 40 100 14C130 40 170 40 200 14C230 40 270 40 300 14C330 40 370 40 400 14"/><rect x="21.5" y="27.6" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="24" cy="36.6" rx="4.6" ry="6"/><rect x="47.5" y="32.5" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="50" cy="41.5" rx="4.6" ry="6"/><rect x="73.5" y="27.6" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="76" cy="36.6" rx="4.6" ry="6"/><rect x="121.5" y="27.6" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="124" cy="36.6" rx="4.6" ry="6"/><rect x="147.5" y="32.5" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="150" cy="41.5" rx="4.6" ry="6"/><rect x="173.5" y="27.6" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="176" cy="36.6" rx="4.6" ry="6"/><rect x="221.5" y="27.6" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="224" cy="36.6" rx="4.6" ry="6"/><rect x="247.5" y="32.5" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="250" cy="41.5" rx="4.6" ry="6"/><rect x="273.5" y="27.6" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="276" cy="36.6" rx="4.6" ry="6"/><rect x="321.5" y="27.6" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="324" cy="36.6" rx="4.6" ry="6"/><rect x="347.5" y="32.5" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="350" cy="41.5" rx="4.6" ry="6"/><rect x="373.5" y="27.6" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="376" cy="36.6" rx="4.6" ry="6"/></svg><svg class="string-lights" viewBox="0 0 400 48" aria-hidden="true" focusable="false"><path class="wire" d="M0 14C30 40 70 40 100 14C130 40 170 40 200 14C230 40 270 40 300 14C330 40 370 40 400 14"/><rect x="21.5" y="27.6" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="24" cy="36.6" rx="4.6" ry="6"/><rect x="47.5" y="32.5" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="50" cy="41.5" rx="4.6" ry="6"/><rect x="73.5" y="27.6" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="76" cy="36.6" rx="4.6" ry="6"/><rect x="121.5" y="27.6" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="124" cy="36.6" rx="4.6" ry="6"/><rect x="147.5" y="32.5" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="150" cy="41.5" rx="4.6" ry="6"/><rect x="173.5" y="27.6" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="176" cy="36.6" rx="4.6" ry="6"/><rect x="221.5" y="27.6" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="224" cy="36.6" rx="4.6" ry="6"/><rect x="247.5" y="32.5" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="250" cy="41.5" rx="4.6" ry="6"/><rect x="273.5" y="27.6" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="276" cy="36.6" rx="4.6" ry="6"/><rect x="321.5" y="27.6" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="324" cy="36.6" rx="4.6" ry="6"/><rect x="347.5" y="32.5" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="350" cy="41.5" rx="4.6" ry="6"/><rect x="373.5" y="27.6" width="5" height="4" rx="1" fill="#6b4a35"/><ellipse class="bulb" cx="376" cy="36.6" rx="4.6" ry="6"/></svg></div>
+          <div class="floor" id="floor" role="img" aria-label="A 3D picture of the dining room. Green tables are free and orange tables are booked at the chosen time, with the guests sitting at them. The cards below give the same information."></div>
+          <p class="mood-chip" id="mood-chip" aria-hidden="true"></p>
+        </div>
+        <div class="sill" aria-hidden="true"></div>
+        <div class="floor-tip" id="floor-tip" hidden></div>
+      </section>
+
+      <!-- The table picked in the 3D room or from the cards. It works without 3D too. -->
+      <div class="picked-card" id="picked-card" hidden></div>
+
+      <section class="panel dock" aria-label="Choose a day and time">
+        <p class="notice" id="load-error" role="alert" hidden></p>
+        <fieldset class="field">
+          <legend><svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#calendar"/></svg>Day</legend>
+          <div class="day-strip" id="day-strip"></div>
+        </fieldset>
+        <!-- How busy each half hour of the day is. Each bar is a radio button: pick one to see that
+             moment in the room. The taller the orange, the more tables are booked. -->
+        <fieldset class="field busy-field">
+          <legend><svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#clock"/></svg>Time</legend>
+          <p class="time-readout" aria-hidden="true"><span id="time-readout"></span><span class="time-mood" id="time-mood"></span></p>
+          <div class="busy" id="busy"></div>
+          <div class="busy-closed" id="busy-closed" hidden>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#sign"/></svg>
+            <p id="busy-closed-text"></p>
+            <button type="button" class="chip-button" id="next-open"><svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#calendar"/></svg><span></span></button>
+          </div>
+          <button type="button" class="chip-button now-button" id="now-button" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#clock"/></svg>Now</button>
+        </fieldset>
+        <div class="dock-foot">
+          <p class="status-line" id="status-line" role="status"></p>
+          <ul class="legend" aria-label="What the colours mean">
+            <li><span class="swatch" aria-hidden="true"></span>Free</li>
+            <li><span class="swatch booked" aria-hidden="true"></span>Booked</li>
+            <li><span class="swatch picked" aria-hidden="true"></span>Picked</li>
+            <li><span class="swatch closed" aria-hidden="true"></span>Closed</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="tables-below">
+        <section class="panel" aria-labelledby="tables-heading">
+          <div class="panel-head">
+            <h2 id="tables-heading">The tables</h2>
+            <p class="hint" id="tables-when"></p>
+          </div>
+          <ul class="table-grid" id="table-grid"></ul>
+        </section>
+
+        <section class="menu-board" aria-labelledby="hours-heading">
+          <h2 id="hours-heading">Opening hours</h2>
+          <p class="open-now" id="open-now" hidden></p>
+          <p class="hint" id="hours-note"></p>
+          <table class="hours">
+            <thead><tr><th scope="col">Day</th><th scope="col">Opens</th><th scope="col">Closes</th></tr></thead>
+            <tbody id="hours-body"></tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><ellipse cx="24" cy="44" rx="17" ry="2.6" fill="#6b4a35" opacity=".16"/><path d="M3 21.5a3.5 3.5 0 0 1 7 0V31H3z" fill="#e0a03a"/><rect x="4" y="29" width="11" height="5" rx="2.5" fill="#e0a03a"/><rect x="5" y="33" width="3" height="9" rx="1.5" fill="#6b4a35"/><path d="M38 21.5a3.5 3.5 0 0 1 7 0V31h-7z" fill="#e0a03a"/><rect x="33" y="29" width="11" height="5" rx="2.5" fill="#e0a03a"/><rect x="40" y="33" width="3" height="9" rx="1.5" fill="#6b4a35"/><rect x="22" y="25" width="4" height="15" rx="2" fill="#6b4a35"/><ellipse cx="24" cy="41" rx="6.5" ry="2" fill="#6b4a35"/><ellipse cx="24" cy="25.6" rx="15.5" ry="5.5" fill="#2b6655"/><ellipse cx="24" cy="23" rx="15.5" ry="5.5" fill="#3f8a72"/><ellipse cx="20" cy="21.6" rx="7" ry="1.8" fill="#fff" opacity=".18"/><rect x="22.6" y="13.5" width="2.8" height="9" rx="1.2" fill="#fff4dc"/><path d="M24 6.5c1.9 2.2 2.6 3.6 2.6 4.8a2.6 2.6 0 0 1-5.2 0c0-1.2.7-2.6 2.6-4.8z" fill="#e0a03a"/></svg><span class="brand-name">Cooking <em>Code</em></span></a>
+      <p class="footer-note"><svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#home"/></svg>Bookings are saved in this browser only. Nobody else can see them.</p>
+    </div>
+  </footer>
+</body>
+</html>

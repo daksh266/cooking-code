@@ -1,0 +1,1260 @@
+/* The pieces every page is built from. Each one is chunky and rounded, with a solid lip underneath
+   like the edge of a tabletop, so the page feels made of the same stuff as the 3D room.
+   Colour always means the same thing: green is free, honey is yours or picked, tomato is booked. */
+
+/* ---- Icons (from img/icons.svg) ---- */
+.icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---- Buttons ---- */
+.button {
+  --btn-bg: var(--honey);
+  --btn-ink: var(--cocoa);
+  --btn-lip: var(--honey-lip);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 50px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: var(--pill);
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--btn-lip), 0 12px 20px -10px rgba(59, 42, 33, 0.45);
+  transition: transform var(--fast) var(--ease-out), box-shadow var(--fast) var(--ease-out), background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--btn-lip), 0 16px 24px -12px rgba(59, 42, 33, 0.45);
+}
+
+.button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--btn-lip), 0 4px 8px -6px rgba(59, 42, 33, 0.4);
+}
+
+.button.big {
+  min-height: 58px;
+  padding: 0 34px;
+  font-size: 1.1rem;
+}
+
+.button.secondary {
+  --btn-bg: var(--paper);
+  --btn-ink: var(--cocoa);
+  --btn-lip: var(--line-deep);
+  box-shadow: inset 0 0 0 2px var(--line-deep), 0 4px 0 var(--btn-lip);
+}
+
+.button.secondary:hover {
+  --btn-bg: #fff;
+  box-shadow: inset 0 0 0 2px var(--line-deep), 0 6px 0 var(--btn-lip);
+}
+
+.button.secondary:active {
+  box-shadow: inset 0 0 0 2px var(--line-deep), 0 1px 0 var(--btn-lip);
+}
+
+.button.leaf {
+  --btn-bg: var(--leaf-deep);
+  --btn-ink: var(--candle);
+  --btn-lip: var(--leaf-lip);
+}
+
+.button.danger {
+  --btn-bg: var(--tomato-deep);
+  --btn-ink: #fff;
+  --btn-lip: var(--tomato-lip);
+}
+
+.button.small {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 0.94rem;
+}
+
+/* A round button with only an icon in it. */
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: 2px solid var(--line-deep);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--cocoa);
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--line-deep);
+  transition: transform var(--fast) var(--ease-out), box-shadow var(--fast) var(--ease-out), background-color 0.2s ease;
+}
+
+.icon-button:hover {
+  background: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--line-deep);
+}
+
+.icon-button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--line-deep);
+}
+
+/* A quiet text button, such as "Cancel" on a booking. */
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 2px solid transparent;
+  border-radius: var(--pill);
+  background: transparent;
+  color: var(--cocoa-soft);
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.text-button:hover {
+  border-color: var(--line-deep);
+  background: var(--paper);
+  color: var(--cocoa);
+}
+
+.text-button.danger:hover {
+  border-color: var(--tomato-soft);
+  background: var(--tomato-soft);
+  color: var(--tomato-deep);
+}
+
+/* ---- Cards ---- */
+.panel {
+  position: relative;
+  padding: clamp(20px, 3.6vw, 36px);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--paper);
+  box-shadow: var(--lip-card), var(--shadow-soft);
+}
+
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 18px;
+}
+
+/* A small label above a heading. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--leaf-deep);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--honey);
+}
+
+.lede {
+  max-width: 40ch;
+  margin-top: 12px;
+  color: var(--cocoa-soft);
+  font-size: 1.14rem;
+}
+
+/* ---- Form fields ---- */
+.field {
+  margin-bottom: 26px;
+}
+
+.field-label,
+.field > label,
+.field > legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+
+.field-label .icon,
+.field > label .icon,
+.field > legend .icon {
+  color: var(--leaf);
+}
+
+/* Any other label with an icon keeps the icon beside its words. */
+label:has(> .icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+label > .icon {
+  color: var(--leaf);
+}
+
+.input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 18px;
+  border: 2px solid var(--line-deep);
+  border-radius: var(--r-md);
+  background: #fff;
+  color: var(--cocoa);
+  font-weight: 600;
+  box-shadow: inset 0 3px 0 rgba(59, 42, 33, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input::placeholder {
+  color: #a8968a;
+  font-weight: 500;
+}
+
+.input:hover {
+  border-color: #bfa47e;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--leaf);
+  box-shadow: 0 0 0 4px rgba(63, 138, 114, 0.22);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.input.small {
+  width: auto;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  font-size: 0.95rem;
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--danger);
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.error::before {
+  content: '!';
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--danger);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.error:empty {
+  display: none;
+}
+
+.hint {
+  margin-top: 8px;
+  color: var(--cocoa-soft);
+  font-size: 0.95rem;
+}
+
+.hint:empty {
+  display: none;
+}
+
+.notice {
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  border-radius: var(--r-md);
+  background: var(--tomato-soft);
+  color: var(--tomato-deep);
+  font-weight: 700;
+}
+
+/* ---- Status pills: free, booked, closed, picked ---- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 10px;
+  border-radius: var(--pill);
+  background: var(--leaf-soft);
+  color: var(--leaf-deep);
+  font-size: 0.86rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.pill::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pill.booked {
+  background: var(--tomato-soft);
+  color: var(--tomato-deep);
+}
+
+.pill.closed {
+  background: var(--oat-deep);
+  color: var(--cocoa-soft);
+}
+
+.pill.picked {
+  background: var(--honey-soft);
+  color: var(--honey-deep);
+}
+
+.pill.plain::before {
+  display: none;
+}
+
+/* The key to the colours. */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--cocoa-soft);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--leaf);
+  box-shadow: 0 2px 0 var(--leaf-lip);
+}
+
+.swatch.booked {
+  background: var(--tomato);
+  box-shadow: 0 2px 0 var(--tomato-lip);
+}
+
+.swatch.picked {
+  background: var(--honey);
+  box-shadow: 0 2px 0 var(--honey-lip);
+}
+
+.swatch.closed {
+  background: repeating-linear-gradient(-45deg, var(--rug-deep) 0 3px, var(--paper) 3px 6px);
+  box-shadow: 0 2px 0 var(--line-deep);
+}
+
+/* ---- The day strip: the next two weeks as a row of little cards ---- */
+.day-strip {
+  display: flex;
+  gap: 10px;
+  margin: 0 -6px;
+  padding: 6px 6px 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-deep) transparent;
+  /* Fades the ends, so it is clear there are more days to scroll to. */
+  mask-image: linear-gradient(90deg, transparent 0, #000 10px, #000 calc(100% - 22px), transparent);
+}
+
+.day-chip {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  animation: pop 0.4s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 22ms);
+}
+
+.day-chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.day-face {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  width: 66px;
+  padding: 9px 0 8px;
+  border: 2px solid var(--line-deep);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 3px 0 var(--line-deep);
+  cursor: pointer;
+  transition: transform var(--fast) var(--ease-out), box-shadow var(--fast) var(--ease-out), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.day-chip:hover .day-face {
+  border-color: #bfa47e;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #bfa47e;
+}
+
+.day-dow {
+  color: var(--cocoa-soft);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.day-num {
+  font-family: var(--font-head);
+  font-variation-settings: var(--soft);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.day-mon {
+  color: var(--cocoa-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.day-note {
+  min-height: 1.2em;
+  margin-top: 2px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* A small dot under a day that has free tables. */
+.day-chip[data-state='open'] .day-note::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--leaf);
+  vertical-align: middle;
+}
+
+.day-chip[data-state='full'] .day-note {
+  color: var(--tomato-deep);
+}
+
+.day-chip[data-state='closed'] .day-face {
+  background: repeating-linear-gradient(-45deg, #fbf6ee 0 6px, #f3eadb 6px 12px);
+  color: var(--cocoa-soft);
+}
+
+.day-chip[data-state='closed'] .day-note {
+  color: var(--cocoa-soft);
+}
+
+.day-chip[data-today] .day-dow {
+  color: var(--leaf-deep);
+}
+
+.day-chip input:disabled + .day-face {
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.day-chip input:checked + .day-face {
+  border-color: var(--honey-lip);
+  background: var(--honey);
+  color: var(--cocoa);
+  box-shadow: 0 4px 0 var(--honey-lip), 0 10px 16px -8px rgba(183, 125, 32, 0.6);
+  transform: translateY(-2px);
+}
+
+.day-chip input:checked + .day-face :is(.day-dow, .day-mon, .day-note) {
+  color: var(--cocoa);
+}
+
+.day-chip input:checked + .day-face .day-note::before {
+  background: var(--cocoa);
+}
+
+.day-chip input:focus-visible + .day-face {
+  outline: 3px solid var(--leaf-deep);
+  outline-offset: 3px;
+}
+
+/* A count in the corner, such as the number of bookings on that day. */
+.day-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border: 2px solid var(--paper);
+  border-radius: var(--pill);
+  background: var(--leaf-deep);
+  color: var(--candle);
+  font-size: 0.76rem;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+/* ---- Time slots ---- */
+.slot-group + .slot-group {
+  margin-top: 18px;
+}
+
+.slot-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--cocoa-soft);
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.slot-group-head .icon {
+  width: 1.3em;
+  height: 1.3em;
+  color: var(--honey-lip);
+}
+
+.slot-group-head span {
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.8;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 10px;
+}
+
+.slot {
+  position: relative;
+  animation: pop 0.35s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 25ms);
+}
+
+.slot input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slot-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  border: 2px solid #bcdacb;
+  border-radius: var(--pill);
+  background: #fff;
+  color: var(--leaf-deep);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #bcdacb;
+  transition: transform var(--fast) var(--ease-out), box-shadow var(--fast) var(--ease-out), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.slot-face .icon {
+  display: none;
+  width: 1em;
+  height: 1em;
+  stroke-width: 3;
+}
+
+.slot:hover .slot-face {
+  border-color: var(--leaf);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #b9d8c8;
+}
+
+.slot input:checked + .slot-face {
+  border-color: var(--honey-lip);
+  background: var(--honey);
+  color: var(--cocoa);
+  box-shadow: 0 4px 0 var(--honey-lip), 0 10px 16px -8px rgba(183, 125, 32, 0.6);
+  transform: translateY(-2px);
+  animation: wiggle 0.45s var(--ease-pop);
+}
+
+.slot input:checked + .slot-face .icon {
+  display: block;
+}
+
+.slot input:focus-visible + .slot-face {
+  outline: 3px solid var(--leaf-deep);
+  outline-offset: 3px;
+}
+
+/* A time that fits the opening hours but has no free table. */
+.slot input:disabled + .slot-face {
+  border-style: dashed;
+  border-color: var(--line-deep);
+  background: transparent;
+  color: #9a8778;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---- The chair picker: one chair for each seat, filled by the party ---- */
+.chair-picker {
+  /* One column for each chair, so they stay in a single row and shrink to fit a phone. */
+  display: grid;
+  grid-template-columns: repeat(var(--count, 8), minmax(0, 1fr));
+  gap: 4px;
+  max-width: 470px;
+}
+
+.chair-option {
+  position: relative;
+}
+
+.chair-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chair-face {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 6px 0;
+  border: 2px solid transparent;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform var(--fast) var(--ease-out);
+}
+
+.chair-option:hover .chair-face {
+  background: #fff;
+  border-color: var(--line);
+  transform: translateY(-2px);
+}
+
+.chair-art {
+  width: min(40px, 82%);
+  height: auto;
+  aspect-ratio: 40 / 46;
+  overflow: visible;
+}
+
+.chair-art .chair-wood {
+  fill: var(--rug-deep);
+  transition: fill 0.3s ease;
+}
+
+.chair-art .chair-leg {
+  fill: #cdb593;
+  transition: fill 0.3s ease;
+}
+
+.chair-art .guest {
+  transform: translateY(10px) scale(0);
+  transform-origin: 20px 30px;
+  transition: transform 0.35s var(--ease-pop);
+  transition-delay: calc(var(--i, 0) * 35ms);
+}
+
+.chair-art .guest-shirt {
+  fill: var(--shirt, var(--leaf));
+}
+
+.chair-art .guest-skin {
+  fill: var(--skin, #f1c8a0);
+}
+
+.chair-art .guest-hair {
+  fill: var(--hair, #5a3a22);
+}
+
+.chair-option.is-filled .chair-wood {
+  fill: var(--honey);
+}
+
+.chair-option.is-filled .chair-leg {
+  fill: var(--walnut);
+}
+
+.chair-option.is-filled .guest {
+  transform: none;
+}
+
+.chair-num {
+  color: var(--cocoa-soft);
+  font-size: 0.86rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.chair-option input:checked + .chair-face {
+  border-color: var(--honey);
+  background: var(--honey-soft);
+}
+
+.chair-option input:checked + .chair-face .chair-num {
+  color: var(--cocoa);
+}
+
+.chair-option input:focus-visible + .chair-face {
+  outline: 3px solid var(--leaf-deep);
+  outline-offset: 2px;
+}
+
+/* ---- The window: a frame that looks into the little dining room ---- */
+.window {
+  --room: color-mix(in oklab, var(--sky) 72%, var(--rug));
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 10px solid var(--paper);
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(ellipse 58% 50% at 50% 66%, color-mix(in oklab, #ffcf86 calc(var(--candle-level) * 42%), transparent), transparent 72%),
+    radial-gradient(ellipse 120% 85% at 50% 8%, color-mix(in oklab, var(--room) 70%, white), var(--room) 72%);
+  box-shadow: 0 0 0 1.5px var(--line), 0 8px 0 var(--oat-deep), var(--shadow-soft);
+  transition: --sky 1.4s var(--ease-out), --candle-level 1.4s var(--ease-out);
+}
+
+/* A wooden sill under the window. */
+.sill {
+  position: relative;
+  z-index: 1;
+  height: 16px;
+  margin: -6px -14px 0;
+  border-radius: 8px 8px 10px 10px;
+  background: linear-gradient(var(--oak), #a3764c);
+  box-shadow: 0 4px 0 var(--walnut), 0 14px 22px -12px rgba(74, 44, 24, 0.55);
+}
+
+/* Fairy lights along the top of a window. They glow once the evening starts. */
+.string-lights {
+  position: absolute;
+  z-index: 2;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.string-lights .wire {
+  fill: none;
+  stroke: var(--walnut);
+  stroke-width: 1.6;
+  opacity: 0.55;
+}
+
+.string-lights .bulb {
+  fill: #f3e4c4;
+  stroke: rgba(107, 74, 53, 0.35);
+  stroke-width: 1;
+  transition: fill 0.8s ease, filter 0.8s ease;
+}
+
+.window[data-mood='dusk'] .bulb,
+.window[data-mood='night'] .bulb {
+  fill: #ffd27a;
+  filter: drop-shadow(0 0 5px #ffbe55);
+}
+
+.window[data-mood='night'] .bulb:nth-of-type(odd) {
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+
+.window[data-mood='night'] .bulb:nth-of-type(3n) {
+  animation-delay: 1.1s;
+}
+
+/* A label for the light in the room, such as "Golden hour, 18:30". */
+.mood-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 10px;
+  border-radius: var(--pill);
+  background: rgba(255, 250, 241, 0.92);
+  color: var(--cocoa);
+  font-size: 0.9rem;
+  font-weight: 800;
+  box-shadow: 0 3px 0 rgba(107, 74, 53, 0.18);
+  backdrop-filter: blur(6px);
+}
+
+.mood-chip .icon {
+  color: var(--honey-lip);
+}
+
+.mood-chip .mood-time {
+  color: var(--cocoa-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Toasts: short messages that slide up from the bottom ---- */
+.toast-region {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: 24px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: min(92vw, 460px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px 12px 14px;
+  border-radius: var(--pill);
+  background: var(--cocoa);
+  color: var(--candle);
+  font-weight: 700;
+  box-shadow: 0 4px 0 #1c130e, var(--shadow-float);
+  animation: toast-in 0.45s var(--ease-pop) both;
+}
+
+.toast .icon {
+  color: var(--honey);
+}
+
+.toast.leaving {
+  animation: toast-out 0.3s ease both;
+}
+
+/* ---- Shared motion ---- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wiggle {
+  0% {
+    transform: translateY(-2px) scale(1);
+  }
+  35% {
+    transform: translateY(-4px) scale(1.08) rotate(-2deg);
+  }
+  70% {
+    transform: translateY(-2px) scale(0.98) rotate(1deg);
+  }
+  100% {
+    transform: translateY(-2px) scale(1);
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    fill: #ffe6ac;
+    filter: drop-shadow(0 0 2px #ffbe55);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+}
+
+.day-strip {
+  position: relative;
+}
+
+.day-strip[data-ready='true'] .day-chip {
+  animation: none;
+}
+
+/* ---- A small pill-shaped button, such as the quick times on the Tables page ---- */
+.chip-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 14px 0 10px;
+  border: 2px solid var(--line);
+  border-radius: var(--pill);
+  background: #fff;
+  color: var(--cocoa);
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--line);
+  transition: transform var(--fast) var(--ease-out), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.chip-button .icon {
+  color: var(--honey-lip);
+}
+
+.chip-button:hover {
+  border-color: var(--line-deep);
+  transform: translateY(-2px);
+}
+
+.chip-button[aria-pressed='true'] {
+  border-color: var(--honey-lip);
+  background: var(--honey-soft);
+}
+
+/* ---- A table seen from above (js/shared/ui/table-art.js) ---- */
+.table-art {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.table-art .art-shadow {
+  fill: rgba(107, 74, 53, 0.1);
+}
+
+.table-art .art-ring {
+  fill: none;
+  stroke: var(--honey);
+  stroke-width: 3;
+  stroke-dasharray: 7 5;
+  stroke-linecap: round;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.3s ease;
+}
+
+.table-art.is-picked .art-ring {
+  opacity: 1;
+  animation: spin 14s linear infinite;
+}
+
+.table-art .art-lip {
+  fill: var(--leaf-lip);
+  transition: fill 0.45s ease;
+}
+
+.table-art .art-top {
+  fill: var(--leaf);
+  transition: fill 0.45s ease;
+}
+
+.table-art .art-shine {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.24);
+  stroke-width: 2;
+}
+
+.table-art .art-candle {
+  fill: var(--candle);
+}
+
+.table-art .art-flame {
+  fill: var(--honey);
+}
+
+.table-art .art-seat {
+  fill: var(--honey);
+}
+
+.table-art .art-back {
+  fill: var(--honey-lip);
+}
+
+.table-art .art-chair {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.55s var(--ease-pop);
+  transition-delay: calc(var(--i, 0) * 30ms);
+}
+
+.table-art .art-guest {
+  opacity: 0;
+  transform: scale(0.3);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.25s ease, transform 0.4s var(--ease-pop);
+  transition-delay: calc(var(--i, 0) * 45ms);
+}
+
+.table-art .art-guest.is-seated {
+  opacity: 1;
+  transform: none;
+}
+
+.table-art[data-state='booked'] .art-top {
+  fill: var(--tomato);
+}
+
+.table-art[data-state='booked'] .art-lip {
+  fill: var(--tomato-lip);
+}
+
+/* Closed: the chairs go up on the table for the night and the candle goes out. */
+.table-art[data-state='closed'] .art-top {
+  fill: #93b7a8;
+}
+
+.table-art[data-state='closed'] .art-lip {
+  fill: #6f9686;
+}
+
+.table-art[data-state='closed'] .art-chair {
+  transform: translateY(17px) scale(0.74);
+}
+
+.table-art[data-state='closed'] .art-flame {
+  fill: transparent;
+}
+
+/* ---- A booking as a reservation ticket (js/shared/ui/ticket.js) ---- */
+.ticket {
+  --stub-w: 116px;
+  --stub: var(--honey-soft);
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--stub-w) minmax(0, 1fr) auto;
+  align-items: stretch;
+  border-radius: var(--r-md);
+  background: #fff;
+  box-shadow: 0 0 0 1.5px var(--line), 0 4px 0 var(--oat-deep), 0 16px 24px -20px rgba(74, 44, 24, 0.55);
+  transition: opacity 0.3s ease, transform 0.3s var(--ease-out);
+}
+
+.ticket-stub {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: 16px 8px;
+  border-right: 2px dashed var(--line-deep);
+  border-radius: var(--r-md) 0 0 var(--r-md);
+  background: var(--stub);
+}
+
+/* The punched notches where the stub would tear off. */
+.ticket-stub::before,
+.ticket-stub::after {
+  content: '';
+  position: absolute;
+  right: -10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+.ticket-stub::before {
+  top: -9px;
+  clip-path: inset(50% 0 0 0);
+}
+
+.ticket-stub::after {
+  bottom: -9px;
+  clip-path: inset(0 0 50% 0);
+}
+
+.ticket-time {
+  font-family: var(--font-head);
+  font-variation-settings: var(--soft);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.ticket-until {
+  margin-top: 4px;
+  color: var(--cocoa-soft);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.ticket-body {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px 18px;
+}
+
+.ticket-name {
+  overflow-wrap: anywhere;
+  font-family: var(--font-body);
+  font-size: 1.14rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.ticket-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  color: var(--cocoa-soft);
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+.ticket-table {
+  padding: 2px 10px;
+  border-radius: var(--pill);
+  background: var(--leaf-soft);
+  color: var(--leaf-deep);
+  font-weight: 800;
+}
+
+.ticket-actions {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px 10px 0;
+}
+
+.ticket[data-phase='now'] {
+  --stub: var(--leaf-soft);
+}
+
+.ticket[data-phase='done'] {
+  --stub: var(--oat-deep);
+  opacity: 0.66;
+}
+
+.seat-dots {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.seat-dot {
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--line-deep);
+  border-radius: 50%;
+}
+
+.seat-dot.is-taken {
+  border-color: transparent;
+  background: var(--shirt, var(--honey));
+}
+
+@media (max-width: 560px) {
+  .ticket {
+    --stub-w: 92px;
+    grid-template-columns: var(--stub-w) minmax(0, 1fr);
+  }
+
+  .ticket-time {
+    font-size: 1.4rem;
+  }
+
+  .ticket-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    padding: 8px 12px;
+    border-top: 2px dashed var(--line);
+  }
+
+  /* The stub no longer reaches the bottom of the ticket, so it keeps only its top notch. */
+  .ticket-stub {
+    border-radius: var(--r-md) 0 0 0;
+  }
+
+  .ticket-stub::after {
+    display: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

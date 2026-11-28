@@ -1,0 +1,245 @@
+/* The parts every page shares: the header with its awning, the page width, and the footer. */
+
+/* ---- The header: a shopfront with a striped awning hanging below it ---- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.header-bar {
+  background: rgba(255, 250, 241, 0.94);
+  backdrop-filter: blur(10px);
+}
+
+/* The header spans the whole window, so the brand sits in the left corner and the links in the
+   right, however wide the screen. */
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: calc(100% - 2 * var(--gutter));
+  min-height: var(--header-h);
+  margin: 0 auto;
+}
+
+/* Green and cream stripes, each ending in a scallop. The drop shadow sits on the wrapper because a
+   mask would cut it off. */
+.awning {
+  filter: drop-shadow(0 4px 0 rgba(107, 74, 53, 0.12));
+  pointer-events: none;
+}
+
+.awning > div {
+  height: 18px;
+  background: repeating-linear-gradient(90deg, var(--leaf) 0 28px, var(--candle) 28px 56px);
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% 5px no-repeat,
+    radial-gradient(circle at 14px 4px, #000 13.5px, transparent 14px) 0 0 / 28px 18px repeat-x;
+  mask:
+    linear-gradient(#000 0 0) top / 100% 5px no-repeat,
+    radial-gradient(circle at 14px 4px, #000 13.5px, transparent 14px) 0 0 / 28px 18px repeat-x;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cocoa);
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  transition: transform 0.4s var(--ease-pop);
+}
+
+.brand:hover .brand-mark {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.brand-name {
+  font-family: var(--font-head);
+  font-variation-settings: var(--soft-wonky);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.brand-name em {
+  color: var(--leaf-deep);
+  font-style: normal;
+}
+
+.nav-list {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--pill);
+  color: var(--cocoa);
+  font-weight: 800;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform var(--fast) var(--ease-out), box-shadow var(--fast) var(--ease-out);
+}
+
+.nav-list a .icon {
+  color: var(--leaf);
+}
+
+.nav-list a:hover {
+  background: var(--honey-soft);
+}
+
+.nav-list a[aria-current='page'] {
+  background: var(--leaf-deep);
+  color: var(--candle);
+  box-shadow: 0 3px 0 var(--leaf-lip);
+}
+
+.nav-list a[aria-current='page'] .icon {
+  color: var(--honey);
+}
+
+@media (max-width: 720px) {
+  /* On a phone the header scrolls away, so it does not take up a third of the screen. */
+  .site-header {
+    position: relative;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+    row-gap: 10px;
+    padding: 12px 0 10px;
+  }
+
+  .site-nav {
+    flex-basis: 100%;
+  }
+
+  .nav-list {
+    gap: 4px;
+    padding: 4px;
+    border-radius: var(--pill);
+    background: var(--oat-deep);
+  }
+
+  .nav-list li {
+    flex: 1;
+  }
+
+  .nav-list a {
+    justify-content: center;
+    gap: 6px;
+    min-height: 42px;
+    padding: 0 6px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-list a {
+    white-space: nowrap;
+  }
+}
+
+/* On a narrow phone the icons make way, so each link stays on one line. */
+@media (max-width: 440px) {
+  .nav-list a .icon {
+    display: none;
+  }
+}
+
+/* ---- The page ---- */
+main {
+  flex: 1;
+  padding-bottom: 80px;
+}
+
+.container {
+  width: min(var(--page-w), 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding: clamp(28px, 5vw, 52px) 0 clamp(20px, 3vw, 32px);
+  animation: rise var(--slow) var(--ease-out) both;
+}
+
+/* ---- The footer: the edge of a rug, fringe and all ---- */
+.site-footer {
+  position: relative;
+  margin-top: 24px;
+  padding: 34px 0 30px;
+  background: var(--rug);
+  color: var(--cocoa-soft);
+  font-size: 0.95rem;
+}
+
+.site-footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -11px;
+  height: 12px;
+  background: repeating-linear-gradient(90deg, var(--rug-deep) 0 3px, transparent 3px 9px);
+  -webkit-mask: linear-gradient(transparent, #000 40%);
+  mask: linear-gradient(transparent, #000 40%);
+}
+
+.site-footer::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10px;
+  border-top: 2px dashed var(--rug-deep);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+  width: min(var(--page-w), 100% - 2 * var(--gutter));
+  margin: 0 auto;
+}
+
+.footer-inner .brand-mark {
+  width: 34px;
+  height: 34px;
+}
+
+.footer-inner .brand-name {
+  font-size: 1.15rem;
+}
+
+.footer-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.footer-note .icon {
+  color: var(--leaf-deep);
+}

@@ -1,0 +1,386 @@
+/* The bookings page: the front desk's view of one day. */
+.desk-art {
+  width: clamp(150px, 22vw, 220px);
+  height: auto;
+  margin-bottom: -10px;
+}
+
+.desk-art .ticket-a,
+.desk-art .ticket-c {
+  animation: fan 0.9s 0.25s var(--ease-pop) both;
+}
+
+/* The two back tickets fan out from behind the front one. */
+.desk-art .ticket-a {
+  transform-origin: 120px 110px;
+  transform: rotate(-11deg);
+}
+
+.desk-art .ticket-c {
+  transform-origin: 110px 110px;
+  transform: rotate(11deg);
+}
+
+@keyframes fan {
+  from {
+    transform: rotate(0);
+  }
+}
+
+.bookings-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 26px;
+}
+
+.desk {
+  animation: rise var(--slow) 0.08s var(--ease-out) both;
+}
+
+/* ---- Moving between days ---- */
+.day-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.day-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.day-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-top: 6px;
+  color: var(--cocoa-soft);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.day-tools label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---- The day ---- */
+.day-sheet {
+  animation: rise var(--slow) 0.14s var(--ease-out) both;
+}
+
+.day-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day-stats li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px 6px 10px;
+  border-radius: var(--pill);
+  background: var(--oat);
+  font-weight: 800;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+.day-stats .icon {
+  color: var(--leaf);
+}
+
+/* ---- The day at a glance: one row for each table ---- */
+.timeline-wrap {
+  margin: 4px 0 28px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.timeline {
+  --label-w: 86px;
+  position: relative;
+  min-width: 560px;
+  padding: 18px 18px 10px;
+  border-radius: var(--r-md);
+  background: var(--oat);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+.timeline-row {
+  display: grid;
+  grid-template-columns: var(--label-w) minmax(0, 1fr);
+  align-items: center;
+}
+
+.timeline-row + .timeline-row {
+  margin-top: 8px;
+}
+
+.timeline-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.timeline-label small {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  color: var(--cocoa-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.timeline-track {
+  position: relative;
+  height: 32px;
+  border-radius: var(--pill);
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+
+/* A faint line at every hour. */
+.timeline-tick {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: var(--left);
+  width: 1.5px;
+  background: var(--line);
+}
+
+.timeline-bar {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: var(--left);
+  width: var(--width);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 10px;
+  padding: 0 10px;
+  overflow: hidden;
+  border-radius: var(--pill);
+  background: var(--tomato-deep);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 var(--tomato-lip);
+  transform-origin: left center;
+  animation: grow 0.6s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 0.15s);
+}
+
+.timeline-bar span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.timeline-bar[data-phase='done'] {
+  background: #d8c8b6;
+  color: var(--cocoa);
+  box-shadow: 0 2px 0 #bfa991;
+}
+
+.timeline-scale {
+  position: relative;
+  height: 22px;
+  margin: 6px 0 0 var(--label-w);
+  color: var(--cocoa-soft);
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.timeline-scale span {
+  position: absolute;
+  top: 2px;
+  transform: translateX(-50%);
+}
+
+.timeline-scale span:first-child {
+  transform: none;
+}
+
+.timeline-scale span:last-child {
+  transform: translateX(-100%);
+}
+
+.timeline-now {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  bottom: 28px;
+  left: calc(18px + var(--label-w) + (100% - 36px - var(--label-w)) * var(--at));
+  width: 2px;
+  border-radius: 2px;
+  background: var(--leaf-deep);
+}
+
+.timeline-now::before {
+  content: 'Now';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  padding: 1px 7px;
+  border-radius: var(--pill);
+  background: var(--leaf-deep);
+  color: var(--candle);
+  font-size: 0.68rem;
+  font-weight: 800;
+  transform: translateX(-50%);
+}
+
+@keyframes grow {
+  from {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
+}
+
+/* ---- The bookings ---- */
+.ticket-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ticket-list > li {
+  animation: rise 0.45s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+
+.ticket-list > li.leaving .ticket {
+  opacity: 0;
+  transform: translateX(28px) rotate(1.5deg);
+}
+
+/* Asking "are you sure?" in place, instead of a pop-up box. */
+.confirm-cancel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 10px;
+  animation: pop 0.25s var(--ease-out) both;
+}
+
+.confirm-cancel p {
+  color: var(--tomato-deep);
+  font-weight: 800;
+}
+
+/* ---- No bookings ---- */
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 18px 16px 12px;
+  text-align: center;
+  animation: rise 0.5s var(--ease-out) both;
+}
+
+.empty-art {
+  width: min(300px, 86%);
+  height: auto;
+  margin-bottom: 6px;
+}
+
+.empty h3 {
+  font-family: var(--font-head);
+  font-variation-settings: var(--soft-wonky);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.empty p {
+  max-width: 40ch;
+  color: var(--cocoa-soft);
+}
+
+.empty .button {
+  margin-top: 10px;
+}
+
+.empty-art .chairs-up,
+.empty[data-variant='closed'] .empty-art .chairs-down,
+.empty[data-variant='closed'] .empty-art .cloche,
+.empty[data-variant='closed'] .empty-art .flame {
+  display: none;
+}
+
+.empty[data-variant='closed'] .empty-art .chairs-up {
+  display: inline;
+}
+
+.empty-art .flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 2.4s ease-in-out infinite;
+}
+
+.empty-art .sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle-scale 2.6s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1) rotate(-2deg);
+  }
+  50% {
+    transform: scale(1.08, 0.94) rotate(2deg);
+  }
+}
+
+@keyframes twinkle-scale {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .desk-art {
+    display: none;
+  }
+
+  .day-nav .icon-button {
+    display: none;
+  }
+}
+
+.day-sheet h2 .pill {
+  margin-left: 12px;
+  font-family: var(--font-body);
+  vertical-align: 0.3em;
+}
+
+.day-sheet h2:focus {
+  outline: none;
+}
+
+.timeline-label .icon {
+  width: 1em;
+  height: 1em;
+}

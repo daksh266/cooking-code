@@ -1,0 +1,94 @@
+/* The design tokens: the colours, shapes, and motion of the little dining room.
+   The colours under "The room" have twins in js/shared/palette.js, which the 3D scenes use, and
+   tests/palette.test.mjs checks that the two files agree. Change both together. */
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../fonts/fraunces-latin.woff2') format('woff2');
+  font-weight: 500 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('../fonts/nunito-latin.woff2') format('woff2');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The time of day, set by js/shared/ui/mood.js. Registering them lets the sky fade smoothly. */
+@property --sky {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f2d7ae;
+}
+
+@property --candle-level {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.3;
+}
+
+:root {
+  /* The room */
+  --oat: #f6efe3;
+  --rug: #ead9bb;
+  --candle: #fff4dc;
+  --leaf: #3f8a72;
+  --honey: #e0a03a;
+  --tomato: #e0603c;
+  --walnut: #6b4a35;
+  --oak: #b98a5e;
+  --terracotta: #c8714a;
+  --sprig: #5aa37f;
+  --dusk: #c98f7e;
+  --night: #1f1a2b;
+
+  /* Shades of the room, for text, edges, and soft fills */
+  --oat-deep: #ece0cc;
+  --rug-deep: #d8c19a;
+  --paper: #fffaf1;
+  --leaf-deep: #2b6655;
+  --leaf-lip: #1f4c3f;
+  --leaf-soft: #dcece3;
+  --honey-deep: #8f5c10;
+  --honey-lip: #b77d20;
+  --honey-soft: #fbe8c4;
+  --tomato-deep: #a63c24;
+  --tomato-lip: #7c2b18;
+  --tomato-soft: #fbe1d7;
+  --cocoa: #3b2a21;
+  --cocoa-soft: #6e5a4c;
+  --line: #e6d6bd;
+  --line-deep: #d4bf9e;
+  --danger: #b3261e;
+
+  /* Type */
+  --font-body: 'Nunito', ui-rounded, 'Segoe UI', system-ui, sans-serif;
+  --font-head: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --soft: 'SOFT' 100, 'WONK' 0;
+  --soft-wonky: 'SOFT' 100, 'WONK' 1;
+
+  /* Shape */
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 28px;
+  --r-xl: 40px;
+  --pill: 999px;
+  --page-w: 1180px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --header-h: 72px;
+
+  /* Depth. Surfaces sit on the page like toys on a floor: a solid lip below, then a soft shadow. */
+  --shadow-soft: 0 22px 44px -22px rgba(74, 44, 24, 0.38);
+  --shadow-float: 0 18px 30px -14px rgba(74, 44, 24, 0.42);
+  --lip-card: 0 6px 0 var(--oat-deep);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --fast: 0.16s;
+  --slow: 0.6s;
+}

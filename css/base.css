@@ -1,0 +1,153 @@
+/* The ground everything stands on: page defaults, type, focus, and helpers. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Stops the page bouncing past the top and bottom, which pulled the sticky header away from the edge. */
+  overscroll-behavior-y: none;
+  background: var(--oat);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--cocoa);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  /* A warm floor with a few terrazzo specks in the colours of the room. */
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 244, 220, 0.9), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill-opacity='.18'%3E%3Ccircle cx='24' cy='30' r='2.2' fill='%23e0a03a'/%3E%3Ccircle cx='120' cy='18' r='1.6' fill='%233f8a72'/%3E%3Ccircle cx='70' cy='92' r='2' fill='%23e0603c'/%3E%3Ccircle cx='160' cy='112' r='2.4' fill='%23e0a03a'/%3E%3Ccircle cx='30' cy='150' r='1.8' fill='%233f8a72'/%3E%3Ccircle cx='112' cy='160' r='1.4' fill='%236b4a35'/%3E%3Ccircle cx='150' cy='60' r='1.2' fill='%236b4a35'/%3E%3Ccircle cx='88' cy='40' r='1.1' fill='%23e0603c'/%3E%3C/g%3E%3C/svg%3E"),
+    var(--oat);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.1;
+}
+
+h1,
+h2 {
+  font-family: var(--font-head);
+  font-optical-sizing: auto;
+  font-variation-settings: var(--soft);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5.4vw, 3.9rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-variation-settings: var(--soft-wonky);
+}
+
+h2 {
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--leaf-deep);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+img,
+svg {
+  display: block;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--leaf-deep);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--honey-soft);
+  color: var(--cocoa);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 50;
+  padding: 10px 18px;
+  border-radius: var(--pill);
+  background: var(--cocoa);
+  color: var(--candle);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
