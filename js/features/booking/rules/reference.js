@@ -24,10 +24,11 @@ export function makeReference(taken, random = Math.random) {
 }
 
 // Gives a code to every booking that does not have one yet, such as a booking made before codes
-// existed. Returns the same list if every booking already has one.
-export function addMissingReferences(bookings, random = Math.random) {
+// existed. "issued" lists codes handed out before, which are not used again. Returns the same list
+// if every booking already has a code.
+export function addMissingReferences(bookings, random = Math.random, issued = []) {
   if (bookings.every((booking) => booking.ref)) return bookings;
-  const taken = bookings.map((booking) => booking.ref).filter(Boolean);
+  const taken = [...issued, ...bookings.map((booking) => booking.ref).filter(Boolean)];
   return bookings.map((booking) => {
     if (booking.ref) return booking;
     const ref = makeReference(taken, random);

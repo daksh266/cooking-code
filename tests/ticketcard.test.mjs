@@ -59,3 +59,22 @@ test('timeRange gives the start and end of the booking', () => {
   assert.equal(timeRange('19:00', 90), '19:00 – 20:30');
   assert.equal(timeRange('21:30', 90), '21:30 – 23:00');
 });
+
+test('a name with wide letters is measured, not guessed, so it still fits', () => {
+  const wide = (text, size) => Array.from(text).length * size * 1.2; // much wider than the guess
+  const width = 740;
+  const short = fitName('WWWWWWWW', { measure: wide });
+  assert.ok(wide(short.text, short.size) <= width, 'the name fits');
+  assert.ok(short.size < 78, 'it is shrunk, though the guess would have kept it full size');
+
+  const long = fitName('W'.repeat(40), { measure: wide });
+  assert.equal(long.size, 40);
+  assert.ok(long.text.endsWith('…'));
+  assert.ok(wide(long.text, long.size) <= width, 'the shortened name fits too');
+});
+
+test('the ticket uses the measurer it is given for the name', () => {
+  const svg = card({ name: 'WWWWWWWW' }, { measure: (text, size) => Array.from(text).length * size * 1.2 });
+  assert.match(svg, /class="head" font-size="(\d+)" text-anchor="middle">WWWWWWWW</);
+  assert.ok(!svg.includes('font-size="78" text-anchor="middle">WWWWWWWW<'));
+});

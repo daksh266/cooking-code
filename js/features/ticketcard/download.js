@@ -65,9 +65,21 @@ function save(blob, fileName) {
   setTimeout(() => URL.revokeObjectURL(link.href), 10000);
 }
 
+// Measures text in the same fonts the ticket's name uses, so a name with wide letters still fits.
+async function nameMeasurer() {
+  const family = "'Fraunces', Georgia, serif";
+  await document.fonts.load(`700 78px ${family}`).catch(() => {});
+  const context = document.createElement('canvas').getContext('2d');
+  return (text, size) => {
+    context.font = `700 ${size}px ${family}`;
+    return context.measureText(text).width;
+  };
+}
+
 // Draws the ticket for one booking and saves it as "cooking-code-CC-4F7K.png".
 export async function downloadTicket({ booking, table }) {
-  const svgText = ticketCardSvg({ booking, table, fonts: await loadFonts() });
+  const [fonts, measure] = await Promise.all([loadFonts(), nameMeasurer()]);
+  const svgText = ticketCardSvg({ booking, table, fonts, measure });
   save(await paint(svgText), `cooking-code-${booking.ref}.png`);
 }
 

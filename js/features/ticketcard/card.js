@@ -31,14 +31,24 @@ export function escapeXml(text) {
   return String(text).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
 }
 
+// A rough width for text when nothing better is given: a letter in the name's font is about half
+// as wide as it is tall. The browser passes a real measurement instead (see download.js).
+export function estimateWidth(text, size) {
+  return Array.from(text).length * size * 0.52;
+}
+
 // The name is as big as it can be while still fitting across the ticket. A very long name is cut
-// short with an ellipsis. A letter in this font is about half as wide as it is tall.
-export function fitName(name, { width = NAME_WIDTH, largest = 78, smallest = 40 } = {}) {
-  const letterWidth = 0.52;
-  const size = Math.floor(Math.min(largest, width / (name.length * letterWidth)));
+// short with an ellipsis. "measure(text, size)" gives the width of the text in the name's font.
+export function fitName(name, { measure = estimateWidth, width = NAME_WIDTH, largest = 78, smallest = 40 } = {}) {
+  const full = measure(name, largest);
+  if (full <= width) return { text: name, size: largest };
+  // Text gets narrower in step with its size, so shrink it by how much too wide it is.
+  const size = Math.floor((largest * width) / full);
   if (size >= smallest) return { text: name, size };
-  const fits = Math.floor(width / (smallest * letterWidth));
-  return { text: `${name.slice(0, fits - 1).trimEnd()}…`, size: smallest };
+  // Even the smallest size is too wide, so drop letters from the end until it fits with an ellipsis.
+  const letters = Array.from(name);
+  while (letters.length > 1 && measure(`${letters.join('').trimEnd()}…`, smallest) > width) letters.pop();
+  return { text: `${letters.join('').trimEnd()}…`, size: smallest };
 }
 
 // "19:00" and 90 become "19:00 – 20:30".
@@ -97,9 +107,10 @@ function detail(x, y, label, value) {
 
 // The whole ticket as SVG text. "fonts" holds the two fonts as data URLs ({ fraunces, nunito }),
 // because a picture cannot load fonts from the site. Without them, similar system fonts are used.
-export function ticketCardSvg({ booking, table, fonts = null }) {
+// "measure" is how wide text is in the name's font, for fitting the name (see fitName).
+export function ticketCardSvg({ booking, table, fonts = null, measure = estimateWidth }) {
   const middle = CARD_WIDTH / 2;
-  const name = fitName(booking.name);
+  const name = fitName(booking.name, { measure });
   const { x, width, top, bottom } = PAPER;
   const fontFaces = fonts
     ? `@font-face { font-family: 'Fraunces'; src: url(${fonts.fraunces}) format('woff2'); font-weight: 500 800; }` +

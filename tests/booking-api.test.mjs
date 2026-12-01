@@ -15,7 +15,7 @@ function fakeStorage(initial = {}) {
   };
 }
 
-function makeApi(storage = fakeStorage()) {
+function makeApi(storage = fakeStorage(), random = undefined) {
   let count = 0;
   const api = createBookingApi({
     storage,
@@ -23,6 +23,7 @@ function makeApi(storage = fakeStorage()) {
     loadHours: async () => HOURS,
     now: () => EARLY,
     makeId: () => `id-${++count}`,
+    random,
   });
   return { api, storage };
 }
@@ -106,4 +107,23 @@ test('bookings saved before references existed are given one, and saved with it'
   const [listed] = await api.listBookings('2026-12-04');
   assert.match(listed.ref, /^CC-/);
   assert.equal(JSON.parse(storage.data['cooking-code-bookings'])[0].ref, listed.ref, 'the code is saved, so it never changes');
+});
+
+// A stand-in for Math.random that gives these numbers in turn, then starts again.
+function sequence(...numbers) {
+  let index = 0;
+  return () => numbers[index++ % numbers.length];
+}
+
+test('a cancelled booking\'s reference is never given to a new booking, even after a refresh', async () => {
+  // Every booking first tries CC-2222. Only the first one may have it.
+  const random = sequence(0, 0, 0, 0, 0, 0, 0, 0, 0.99, 0.99, 0.99, 0.99);
+  const first = makeApi(fakeStorage(), random);
+  const cancelled = await first.api.createBooking(request());
+  assert.equal(cancelled.booking.ref, 'CC-2222');
+  await first.api.cancelBooking(cancelled.booking.id);
+
+  const second = makeApi(first.storage, random);
+  const next = await second.api.createBooking(request());
+  assert.equal(next.booking.ref, 'CC-ZZZZ');
 });
