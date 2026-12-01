@@ -19,3 +19,27 @@ export function createBookingStore(storage) {
 
   return { load, save };
 }
+
+const REFERENCES_KEY = 'cooking-code-references';
+
+// Every booking reference ever handed out, including those of cancelled bookings, so a guest who
+// kept the ticket of a cancelled booking never shares a reference with someone else.
+export function createReferenceLog(storage) {
+  function load() {
+    try {
+      const saved = JSON.parse(storage.getItem(REFERENCES_KEY));
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  }
+
+  // Adds references to the log, and only writes when one of them is new.
+  function add(references) {
+    const known = load();
+    const fresh = references.filter((reference) => reference && !known.includes(reference));
+    if (fresh.length > 0) storage.setItem(REFERENCES_KEY, JSON.stringify([...known, ...new Set(fresh)]));
+  }
+
+  return { load, add };
+}

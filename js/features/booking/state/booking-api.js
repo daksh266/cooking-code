@@ -1,6 +1,7 @@
 import { makeBooking, validateBooking } from '../rules/booking.js';
+import { addMissingReferences, makeReference } from '../rules/reference.js';
 import { availableSlots, slotTimes } from '../rules/slots.js';
-import { createBookingStore } from './booking-store.js';
+import { createBookingStore, createReferenceLog } from './booking-store.js';
 
 // Everything the screens need, in one place. The screens call these functions and never touch
 // storage or the data files themselves, so the data could move to a real server later without
@@ -10,12 +11,24 @@ import { createBookingStore } from './booking-store.js';
 //   loadHours   an async function that gives the opening hours
 //   now         a function that gives the current { date, time }
 //   makeId      a function that gives a new, unique booking id
-export function createBookingApi({ storage, loadTables, loadHours, now, makeId }) {
+//   random      a function that gives a number from 0 up to 1, for the booking references
+export function createBookingApi({ storage, loadTables, loadHours, now, makeId, random = Math.random }) {
   const store = createBookingStore(storage);
+  const references = createReferenceLog(storage);
+
+  // The saved bookings. Any made before bookings had references get one now, and are saved again.
+  // Every reference is also kept in the log, so it is never handed out again, even after a cancel.
+  function loadBookings() {
+    const saved = store.load();
+    const bookings = addMissingReferences(saved, random, references.load());
+    if (bookings !== saved) store.save(bookings);
+    references.add(bookings.map((booking) => booking.ref));
+    return bookings;
+  }
 
   async function context() {
     const [tables, hours] = await Promise.all([loadTables(), loadHours()]);
-    return { tables, hours, bookings: store.load(), now: now() };
+    return { tables, hours, bookings: loadBookings(), now: now() };
   }
 
   return {
@@ -24,8 +37,7 @@ export function createBookingApi({ storage, loadTables, loadHours, now, makeId }
 
     // The bookings for one date, earliest first.
     async listBookings(date) {
-      return store
-        .load()
+      return loadBookings()
         .filter((booking) => booking.date === date)
         .sort((a, b) => a.start.localeCompare(b.start));
     },
@@ -46,14 +58,16 @@ export function createBookingApi({ storage, loadTables, loadHours, now, makeId }
       const ctx = await context();
       const result = validateBooking(input, ctx);
       if (!result.ok) return result;
-      const booking = makeBooking(input, ctx, makeId());
+      const ref = makeReference(references.load(), random);
+      const booking = { ...makeBooking(input, ctx, makeId()), ref };
       store.save([...ctx.bookings, booking]);
+      references.add([ref]);
       return { ok: true, booking };
     },
 
     // Removes a booking. Returns true if there was one with that id.
     async cancelBooking(id) {
-      const bookings = store.load();
+      const bookings = loadBookings();
       const remaining = bookings.filter((booking) => booking.id !== id);
       if (remaining.length === bookings.length) return false;
       store.save(remaining);

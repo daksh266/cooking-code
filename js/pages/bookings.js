@@ -4,6 +4,7 @@ import { api } from '../features/booking/state/browser-api.js';
 import { bookingPhase, timelineBars, timelineHours, timelinePosition } from '../features/daysheet/daysheet.js';
 import { currentMoment } from '../shared/clock.js';
 import { dayName, formatDate, formatLongDate, plural } from '../shared/format.js';
+import { downloadButton } from '../features/ticketcard/download.js';
 import { createDayStrip } from '../shared/ui/day-strip.js';
 import { el, fill } from '../shared/ui/dom.js';
 import { icon } from '../shared/ui/icons.js';
@@ -94,18 +95,24 @@ function renderEmpty() {
 }
 
 // ---- Cancelling: ask in place, then fold the ticket away ----
-function cancelButton(booking, item) {
+// Download and Cancel, for one booking in the list.
+function ticketButtons(booking, table, item) {
+  const label = `Download the ticket for ${booking.name} at ${booking.start}`;
+  return [downloadButton({ booking, table, className: 'text-button', label }), cancelButton(booking, table, item)];
+}
+
+function cancelButton(booking, table, item) {
   const button = el(
     'button',
-    { class: 'text-button danger', type: 'button', 'aria-label': `Cancel the booking for ${booking.name} at ${booking.start}` },
+    { class: 'text-button danger cancel-button', type: 'button', 'aria-label': `Cancel the booking for ${booking.name} at ${booking.start}` },
     icon('x'),
     'Cancel',
   );
-  button.addEventListener('click', () => askToCancel(booking, item));
+  button.addEventListener('click', () => askToCancel(booking, table, item));
   return button;
 }
 
-function askToCancel(booking, item) {
+function askToCancel(booking, table, item) {
   const actions = item.querySelector('.ticket-actions');
   const keep = el('button', { class: 'button secondary small', type: 'button' }, 'Keep it');
   const yes = el('button', { class: 'button danger small', type: 'button' }, 'Yes, cancel');
@@ -114,9 +121,9 @@ function askToCancel(booking, item) {
   keep.focus();
 
   const putBack = () => {
-    const button = cancelButton(booking, item);
-    actions.replaceChildren(button);
-    button.focus();
+    const buttons = ticketButtons(booking, table, item);
+    actions.replaceChildren(...buttons);
+    buttons[1].focus();
   };
   keep.addEventListener('click', putBack);
   box.addEventListener('keydown', (event) => {
@@ -131,7 +138,7 @@ function askToCancel(booking, item) {
       await Promise.all([render(), dayStrip.refresh()]);
       // Keep the keyboard near where it was: the next booking's Cancel button, or the day's heading.
       const next = list.children[Math.min(position, list.children.length - 1)];
-      (next?.querySelector('.text-button') ?? heading).focus();
+      (next?.querySelector('.cancel-button') ?? heading).focus();
     }, reduceMotion ? 0 : 320);
   });
 }
@@ -171,7 +178,7 @@ async function render() {
     ...bookings.map((booking, index) => {
       const table = tables.find((candidate) => candidate.id === booking.tableId);
       const item = el('li', { style: `--i:${index}` });
-      item.append(ticket({ booking, table, phase: bookingPhase(booking, now), actions: cancelButton(booking, item) }));
+      item.append(ticket({ booking, table, phase: bookingPhase(booking, now), actions: ticketButtons(booking, table, item) }));
       return item;
     }),
   );
