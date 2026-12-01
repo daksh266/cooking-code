@@ -1203,6 +1203,7 @@ label > .icon {
 .ticket-actions {
   display: flex;
   align-items: center;
+  gap: 4px;
   padding: 10px 14px 10px 0;
 }
 

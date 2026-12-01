@@ -3,6 +3,7 @@ import { addDays, isValidDate, isValidTime } from '../features/booking/rules/tim
 import { api } from '../features/booking/state/browser-api.js';
 import { hasWebGL } from '../features/floorplan/webgl.js';
 import { describeSeating, tableForParty } from '../features/tablepreview/seating.js';
+import { downloadButton } from '../features/ticketcard/download.js';
 import { currentMoment } from '../shared/clock.js';
 import { groupByDayPart } from '../shared/day-parts.js';
 import { dayName, formatDate, formatTimeRange, plural } from '../shared/format.js';
@@ -326,7 +327,8 @@ function showConfirmation(booking) {
     el(
       'div',
       { class: 'actions' },
-      el('a', { class: 'button', href: `bookings.html?date=${booking.date}` }, icon('ticket'), 'See the bookings'),
+      downloadButton({ booking, table, className: 'button leaf' }),
+      el('a', { class: 'button secondary', href: `bookings.html?date=${booking.date}` }, icon('ticket'), 'See the bookings'),
       el('button', { class: 'button secondary', type: 'button', id: 'again' }, icon('cloche'), 'Book another table'),
     ),
   );

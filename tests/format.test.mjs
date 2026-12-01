@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { dayName, formatDate, formatLongDate, formatTimeRange, plural } from '../js/shared/format.js';
+import { dayName, formatDate, formatDateWithYear, formatLongDate, formatTimeRange, plural } from '../js/shared/format.js';
 
 test('formatDate gives a short day, date, and month', () => {
   assert.equal(formatDate('2026-12-04'), 'Fri 4 Dec');
@@ -24,4 +24,8 @@ test('plural adds an s unless there is exactly one', () => {
 
 test('formatLongDate spells out the day and the month', () => {
   assert.equal(formatLongDate('2026-12-04'), 'Friday 4 December');
+});
+
+test('formatDateWithYear adds the year, for a ticket a guest keeps', () => {
+  assert.equal(formatDateWithYear('2026-12-04'), 'Fri 4 Dec 2026');
 });

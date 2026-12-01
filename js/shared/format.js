@@ -12,6 +12,12 @@ export function formatDate(date) {
   return onCalendar(date, { weekday: 'short', day: 'numeric', month: 'short' });
 }
 
+// "2026-12-04" becomes "Fri 4 Dec 2026", for things a guest keeps, such as their ticket.
+// (Asking for the year as well would add a comma after the day: "Fri, 4 Dec 2026".)
+export function formatDateWithYear(date) {
+  return `${formatDate(date)} ${date.slice(0, 4)}`;
+}
+
 // "2026-12-04" becomes "Friday 4 December".
 export function formatLongDate(date) {
   return onCalendar(date, { weekday: 'long', day: 'numeric', month: 'long' });
