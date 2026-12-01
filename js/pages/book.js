@@ -10,6 +10,7 @@ import { guestLook, toCss } from '../shared/palette.js';
 import { createDayStrip } from '../shared/ui/day-strip.js';
 import { el, fill, svg } from '../shared/ui/dom.js';
 import { icon } from '../shared/ui/icons.js';
+import { revealWhenReady } from '../shared/ui/loader.js';
 import { renderMoodChip, setMood } from '../shared/ui/mood.js';
 import { createTableArt } from '../shared/ui/table-art.js';
 import { ticket } from '../shared/ui/ticket.js';
@@ -30,6 +31,11 @@ const moodChip = document.querySelector('#mood-chip');
 const seatCanvas = document.querySelector('#seat-canvas');
 const seatFallback = document.querySelector('#seat-fallback');
 const seatCaption = document.querySelector('#seat-caption');
+
+// Start fetching the 3D table straight away, while the booking details load, not after them.
+// If it fails, setUpPreview shows the flat drawing instead.
+const previewCode = hasWebGL() ? import('../features/tablepreview/scene.js') : null;
+previewCode?.catch(() => {});
 
 // The light in the window when no time is picked yet.
 const DEFAULT_TIME = '18:00';
@@ -258,9 +264,9 @@ function showFallback() {
 
 // The 3D table is an extra. If it cannot start, a flat drawing is shown and the form works the same.
 async function setUpPreview() {
-  if (!hasWebGL()) return showFallback();
+  if (!previewCode) return showFallback();
   try {
-    const { createTablePreview } = await import('../features/tablepreview/scene.js');
+    const { createTablePreview } = await previewCode;
     seatCanvas.hidden = false; // the box needs a size before the scene can measure it
     preview = createTablePreview(seatCanvas, { maxSeats });
     updatePreview();
@@ -387,4 +393,4 @@ nameInput.addEventListener('input', () => {
   nameInput.removeAttribute('aria-invalid');
 });
 
-start();
+revealWhenReady(start());

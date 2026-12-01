@@ -7,6 +7,7 @@ import { dayName, formatDate, formatLongDate, plural } from '../shared/format.js
 import { createDayStrip } from '../shared/ui/day-strip.js';
 import { el, fill } from '../shared/ui/dom.js';
 import { icon } from '../shared/ui/icons.js';
+import { revealWhenReady } from '../shared/ui/loader.js';
 import { ticket } from '../shared/ui/ticket.js';
 import { toast } from '../shared/ui/toast.js';
 
@@ -210,4 +211,4 @@ document.querySelector('#next-day').addEventListener('click', () => go(addDays(d
 document.querySelector('#go-today').addEventListener('click', () => go(today));
 dateInput.addEventListener('input', () => go(dateInput.value));
 
-start();
+revealWhenReady(start());

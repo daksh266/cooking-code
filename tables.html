@@ -10,12 +10,46 @@
   <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
+  <!-- The loading screen. Its styles live here, not in css/, so it shows before anything else loads.
+       js/shared/ui/loader.js lifts it when the page is ready; the timer is a last resort if scripts fail. -->
+  <script>
+    document.documentElement.classList.add('is-loading');
+    setTimeout(function () { document.documentElement.classList.remove('is-loading'); }, 12000);
+  </script>
+  <style>
+    .loader { display: none; position: fixed; inset: 0; z-index: 100; place-content: center; justify-items: center; gap: 12px; background: #f6efe3; color: #3b2a21; font: 700 1.05rem/1.4 'Nunito', ui-rounded, system-ui, sans-serif; transition: opacity 0.45s ease; }
+    .is-loading .loader, .loader.is-leaving { display: grid; }
+    .loader.is-leaving { opacity: 0; pointer-events: none; }
+    .loader p { margin: 0; }
+    .loader-cup { width: 112px; height: 112px; overflow: visible; }
+    .loader-cup .cup { fill: #e0603c; }
+    .loader-cup .saucer { stroke: #e0a03a; stroke-width: 5; stroke-linecap: round; }
+    .loader-cup .steam { fill: none; stroke: #cdb8a3; stroke-width: 4; stroke-linecap: round; opacity: 0; animation: loader-steam 3.2s ease-in-out infinite; }
+    .loader-cup .s2 { animation-delay: -1.07s; }
+    .loader-cup .s3 { animation-delay: -2.13s; }
+    @keyframes loader-steam { 0% { opacity: 0; transform: translateY(14px); } 30% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-16px); } }
+    @media (prefers-reduced-motion: reduce) { .loader-cup .steam { animation: none; opacity: 0.6; } .loader { transition: none; } }
+    .is-loading body { overflow: hidden; }
+    .is-loading body > :not(.loader), .is-loading body > :not(.loader) *, .is-loading body > :not(.loader) *::before, .is-loading body > :not(.loader) *::after { animation-play-state: paused !important; }
+  </style>
   <script type="importmap">
     { "imports": { "three": "./vendor/three/three.module.js" } }
   </script>
+  <link rel="modulepreload" href="vendor/three/three.module.js">
+  <link rel="modulepreload" href="vendor/three/three.core.js">
   <script type="module" src="js/pages/tables.js"></script>
 </head>
 <body>
+  <div class="loader" role="status">
+    <svg class="loader-cup" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+      <path class="steam s1" d="M44 52c-8-8 8-14 0-26" />
+      <path class="steam s2" d="M60 52c-8-8 8-14 0-26" />
+      <path class="steam s3" d="M76 52c-8-8 8-14 0-26" />
+      <path class="cup" d="M22 60h76v8a34 34 0 0 1-34 34h-8A34 34 0 0 1 22 68z" />
+      <path class="saucer" d="M16 106h88" />
+    </svg>
+    <p>Setting the table&hellip;</p>
+  </div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-bar">

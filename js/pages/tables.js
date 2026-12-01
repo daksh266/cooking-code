@@ -10,6 +10,7 @@ import { dayName, formatDate, plural } from '../shared/format.js';
 import { createDayStrip } from '../shared/ui/day-strip.js';
 import { el, fill } from '../shared/ui/dom.js';
 import { icon } from '../shared/ui/icons.js';
+import { revealWhenReady } from '../shared/ui/loader.js';
 import { renderMoodChip, setMood } from '../shared/ui/mood.js';
 import { createTableArt } from '../shared/ui/table-art.js';
 
@@ -280,10 +281,15 @@ function renderHours() {
 }
 
 // ---- The 3D floor plan is an extra. If it cannot start, the cards still work on their own. ----
+
+// Start fetching it straight away, while the tables load, not after them.
+const floorPlanCode = hasWebGL() ? import('../features/floorplan/scene.js') : null;
+floorPlanCode?.catch(() => {});
+
 async function setUpFloorPlan() {
-  if (!hasWebGL()) return;
+  if (!floorPlanCode) return;
   try {
-    const { createFloorPlan } = await import('../features/floorplan/scene.js');
+    const { createFloorPlan } = await floorPlanCode;
     stage.hidden = false; // the box needs a size before the scene can measure it
     floor = createFloorPlan(document.querySelector('#floor'), tables, {
       onHover(id, point) {
@@ -347,4 +353,4 @@ nowButton.addEventListener('click', async () => {
   await changeDate(now.date);
 });
 
-start();
+revealWhenReady(start());
