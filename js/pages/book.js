@@ -321,7 +321,7 @@ function showConfirmation(booking) {
     confetti(),
     tick,
     heading,
-    el('p', { class: 'confirm-lede' }, `We have set ${table.name} for you. See you soon.`),
+    el('p', { class: 'confirm-lede' }, `We have set ${table.name} for you. Your reference is `, el('strong', {}, booking.ref), '.'),
     ticket({ booking, table, showDate: true }),
     el(
       'div',

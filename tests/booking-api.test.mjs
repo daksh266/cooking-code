@@ -90,3 +90,20 @@ test('damaged saved text is ignored instead of breaking the app', async () => {
   assert.deepEqual(await api.listBookings('2026-12-04'), []);
   assert.equal((await api.createBooking(request())).ok, true);
 });
+
+test('every new booking gets its own reference code', async () => {
+  const { api } = makeApi();
+  const first = await api.createBooking(request());
+  const second = await api.createBooking(request({ start: '20:00' }));
+  assert.match(first.booking.ref, /^CC-[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{4}$/);
+  assert.notEqual(first.booking.ref, second.booking.ref);
+});
+
+test('bookings saved before references existed are given one, and saved with it', async () => {
+  const old = { id: 'old', name: 'Ana', partySize: 2, tableId: 'A', date: '2026-12-04', start: '18:00', durationMinutes: 90 };
+  const storage = fakeStorage({ 'cooking-code-bookings': JSON.stringify([old]) });
+  const { api } = makeApi(storage);
+  const [listed] = await api.listBookings('2026-12-04');
+  assert.match(listed.ref, /^CC-/);
+  assert.equal(JSON.parse(storage.data['cooking-code-bookings'])[0].ref, listed.ref, 'the code is saved, so it never changes');
+});

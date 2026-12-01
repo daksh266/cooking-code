@@ -1193,6 +1193,13 @@ label > .icon {
   font-weight: 800;
 }
 
+/* The booking reference, such as CC-4F7K, spaced out so it is easy to read aloud. */
+.ticket-ref {
+  color: var(--honey-deep);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
 .ticket-actions {
   display: flex;
   align-items: center;

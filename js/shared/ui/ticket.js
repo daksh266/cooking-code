@@ -43,6 +43,7 @@ export function ticket({ booking, table, phase = 'upcoming', heading = 'h3', act
         seatDots(table.seats, booking.partySize),
         el('span', {}, plural(booking.partySize, 'guest')),
         el('span', { class: 'ticket-table' }, table.name),
+        booking.ref ? el('span', { class: 'ticket-ref' }, el('span', { class: 'visually-hidden' }, 'Reference '), booking.ref) : null,
         PHASE_LABELS[phase] ? el('span', { class: `pill ${phase === 'now' ? '' : 'closed'}` }, PHASE_LABELS[phase]) : null,
       ),
     ),
