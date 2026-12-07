@@ -3,7 +3,7 @@ import { addDays, isValidDate } from '../features/booking/rules/time.js';
 import { api } from '../features/booking/state/browser-api.js';
 import { bookingPhase, timelineBars, timelineHours, timelinePosition } from '../features/daysheet/daysheet.js';
 import { currentMoment } from '../shared/clock.js';
-import { dayName, formatDate, formatLongDate, plural } from '../shared/format.js';
+import { dayName, formatDate, formatLongDate, formatTime, plural } from '../shared/format.js';
 import { downloadButton } from '../features/ticketcard/download.js';
 import { createDayStrip } from '../shared/ui/day-strip.js';
 import { el, fill } from '../shared/ui/dom.js';
@@ -55,7 +55,7 @@ function renderTimeline(bookings, opening) {
                   class: 'timeline-bar',
                   'data-phase': bookingPhase(bar.booking, now),
                   style: `--left:${bar.left}%; --width:${bar.width}%; --i:${index}`,
-                  title: `${bar.booking.name}, ${bar.booking.start}, ${plural(bar.booking.partySize, 'guest')}`,
+                  title: `${bar.booking.name}, ${formatTime(bar.booking.start)}, ${plural(bar.booking.partySize, 'guest')}`,
                 },
                 el('span', {}, `${bar.booking.name} · ${bar.booking.partySize}`),
               ),
@@ -97,14 +97,14 @@ function renderEmpty() {
 // ---- Cancelling: ask in place, then fold the ticket away ----
 // Download and Cancel, for one booking in the list.
 function ticketButtons(booking, table, item) {
-  const label = `Download the ticket for ${booking.name} at ${booking.start}`;
+  const label = `Download the ticket for ${booking.name} at ${formatTime(booking.start)}`;
   return [downloadButton({ booking, table, className: 'text-button', label }), cancelButton(booking, table, item)];
 }
 
 function cancelButton(booking, table, item) {
   const button = el(
     'button',
-    { class: 'text-button danger cancel-button', type: 'button', 'aria-label': `Cancel the booking for ${booking.name} at ${booking.start}` },
+    { class: 'text-button danger cancel-button', type: 'button', 'aria-label': `Cancel the booking for ${booking.name} at ${formatTime(booking.start)}` },
     icon('x'),
     'Cancel',
   );
@@ -133,7 +133,7 @@ function askToCancel(booking, table, item) {
     const position = [...list.children].indexOf(item);
     await api.cancelBooking(booking.id);
     item.classList.add('leaving');
-    toast(`The booking for ${booking.name} at ${booking.start} was cancelled.`, { iconName: 'x' });
+    toast(`The booking for ${booking.name} at ${formatTime(booking.start)} was cancelled.`, { iconName: 'x' });
     setTimeout(async () => {
       await Promise.all([render(), dayStrip.refresh()]);
       // Keep the keyboard near where it was: the next booking's Cancel button, or the day's heading.
@@ -164,7 +164,7 @@ async function render() {
     stats,
     el('li', {}, icon('ticket'), plural(bookings.length, 'booking')),
     el('li', {}, icon('people'), plural(guests, 'guest')),
-    upcoming ? el('li', {}, icon('clock'), `Next at ${upcoming.start}`) : null,
+    upcoming ? el('li', {}, icon('clock'), `Next at ${formatTime(upcoming.start)}`) : null,
   );
 
   const opening = openingFor(hours, date);
