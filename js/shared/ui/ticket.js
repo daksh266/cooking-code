@@ -1,6 +1,6 @@
 import { toMinutes, toTime } from '../../features/booking/rules/time.js';
 import { guestLook, toCss } from '../palette.js';
-import { formatDate, plural } from '../format.js';
+import { formatDate, formatTime, plural } from '../format.js';
 import { el } from './dom.js';
 
 const PHASE_LABELS = { now: 'At the table now', done: 'Finished' };
@@ -23,14 +23,15 @@ export function seatDots(seats, guests) {
 //   showDate true to say the date too, for when the ticket is not in a list for one day
 export function ticket({ booking, table, phase = 'upcoming', heading = 'h3', actions = null, showDate = false }) {
   const until = toTime(toMinutes(booking.start) + booking.durationMinutes);
+  const [clock, half] = formatTime(booking.start).split(' ');
   return el(
     'article',
     { class: 'ticket', 'data-phase': phase },
     el(
       'div',
       { class: 'ticket-stub' },
-      el('span', { class: 'ticket-time' }, booking.start),
-      el('span', { class: 'ticket-until' }, `to ${until}`),
+      el('span', { class: 'ticket-time' }, clock, el('small', {}, ` ${half}`)),
+      el('span', { class: 'ticket-until' }, `to ${formatTime(until)}`),
     ),
     el(
       'div',

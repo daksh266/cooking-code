@@ -6,7 +6,7 @@ import { describeSeating, tableForParty } from '../features/tablepreview/seating
 import { downloadButton } from '../features/ticketcard/download.js';
 import { currentMoment } from '../shared/clock.js';
 import { groupByDayPart } from '../shared/day-parts.js';
-import { dayName, formatDate, formatTimeRange, plural } from '../shared/format.js';
+import { dayName, formatDate, formatTime, formatTimeRange, plural } from '../shared/format.js';
 import { guestLook, toCss } from '../shared/palette.js';
 import { createDayStrip } from '../shared/ui/day-strip.js';
 import { el, fill, svg } from '../shared/ui/dom.js';
@@ -213,7 +213,7 @@ async function refreshSlots() {
               'label',
               { class: 'slot', style: `--i:${order++}` },
               el('input', { type: 'radio', name: 'start', value: time, checked: time === selectedStart, disabled: !isFree }),
-              el('span', { class: 'slot-face' }, icon('check'), time, isFree ? null : el('span', { class: 'visually-hidden' }, ', full')),
+              el('span', { class: 'slot-face' }, icon('check'), formatTime(time), isFree ? null : el('span', { class: 'visually-hidden' }, ', full')),
             );
           }),
         ),
