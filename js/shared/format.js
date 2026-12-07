@@ -28,9 +28,16 @@ export function dayName(date) {
   return onCalendar(date, { weekday: 'long' });
 }
 
-// "18:00" and 90 become "18:00 to 19:30".
+// "18:30" becomes "6:30 pm". The rules keep the 24-hour time; this is only for what guests read.
+export function formatTime(time) {
+  const [hours, minutes] = time.split(':').map(Number);
+  const half = hours < 12 ? 'am' : 'pm';
+  return `${hours % 12}:${String(minutes).padStart(2, '0')} ${half}`;
+}
+
+// "18:00" and 90 become "6:00 pm to 7:30 pm".
 export function formatTimeRange(start, durationMinutes) {
-  return `${start} to ${toTime(toMinutes(start) + durationMinutes)}`;
+  return `${formatTime(start)} to ${formatTime(toTime(toMinutes(start) + durationMinutes))}`;
 }
 
 // plural(1, 'guest') is "1 guest" and plural(3, 'guest') is "3 guests".
